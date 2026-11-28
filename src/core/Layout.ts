@@ -168,7 +168,7 @@ export class Layout {
      * This is the true x position of the element in the parent container.
      */
     public get realX() {
-        return this.target.localTransform.tx;
+        return this._getLocalTransform().tx;
     }
     /**
      * Returns the true y position of the target.
@@ -177,7 +177,7 @@ export class Layout {
      * This is the true y position of the element in the parent container.
      */
     public get realY() {
-        return this.target.localTransform.ty;
+        return this._getLocalTransform().ty;
     }
     /**
      * Returns the true x scale of the target.
@@ -186,7 +186,7 @@ export class Layout {
      * This is the true x scale of the element.
      */
     public get realScaleX() {
-        return this.target.localTransform.a;
+        return this._getLocalTransform().a;
     }
     /**
      * Returns the true y scale of the target.
@@ -195,7 +195,15 @@ export class Layout {
      * This is the true y scale of the element.
      */
     public get realScaleY() {
-        return this.target.localTransform.d;
+        return this._getLocalTransform().d;
+    }
+
+    /** Returns the local transform of the target with the current computed layout applied */
+    private _getLocalTransform() {
+        // pixi only updates the local transform when rendering or measuring bounds
+        this.target.updateLocalTransform();
+
+        return this.target.localTransform;
     }
 
     /**
