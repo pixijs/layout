@@ -110,6 +110,20 @@ Above are the current default styles. You can modify them to suit your needs.
 
 When layout is active on an object, several runtime APIs are available to inspect or adjust the layout. These APIs can be used to get the current layout state or force a layout update.
 
+:::info
+The layout is calculated when the `LayoutSystem` runs: in the `prerender` step of the next render when `autoUpdate` is enabled, or when you call `app.renderer.layout.update()`.
+Until then, an object whose layout was just created or changed still reports its previous values, which are `0` for a new layout.
+To read the values before the next frame, update the layout first:
+
+```ts
+app.stage.addChild(sprite);
+app.renderer.layout.update(app.stage);
+
+console.log(sprite.layout.computedLayout.left, sprite.layout.realX);
+```
+
+:::
+
 ### forceUpdate
 
 Forces the `LayoutSystem` to recalculate immediately during the next frame.
